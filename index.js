@@ -11,8 +11,9 @@
  * getCohort({cohort: 3476, name: "Charlie"}); // 3476
  */
 export function getCohort(student) {
-  // TODO
+  return student.cohort;
 }
+console.log(getCohort({ cohort: 2026, name: "Juliet" }));
 
 /**
  * @typedef {{cohort: number, name: string}} Student
@@ -30,9 +31,14 @@ export function getCohort(student) {
  * sortStudents({cohort: 1, name: "Alice"}, {cohort: 2, name: "Alice"}); // {cohort: 1, name: "Alice"}
  */
 export function sortStudents(studentA, studentB) {
-  // TODO
+  if (studentA.name < studentB.name) {
+    return studentA;
+  }
+  return studentB;
 }
-
+console.log(
+  sortStudents({ cohort: 1, name: "frank" }, { cohort: 1, name: "bean" }),
+);
 /**
  * @typedef {{color: string, icon: string}} Flag
  * @param {string} color
@@ -47,9 +53,12 @@ export function sortStudents(studentA, studentB) {
  * makeFlag("yellow", "triangle"); // { color: "yellow", icon: "triangle" }
  */
 export function makeFlag(color, icon) {
-  // TODO
+  return {
+    color: color,
+    icon: icon,
+  };
 }
-
+console.log(makeFlag("green", "triangle"));
 /**
  * @typedef {{value: number}} Count
  * @param {Count} count
@@ -63,9 +72,11 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  // TODO
+  return {
+    value: count.value + 1,
+  };
 }
-
+console.log(increment({ value: 2 }));
 /**
  * @typedef {{x: number, y: number}} Location
  *
@@ -90,9 +101,9 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  // TODO
+  return Math.abs(to.x - from.x) + Math.abs(to.y - from.y);
 }
-
+console.log(getTaxicabDistance({ x: 9, y: 6 }, { x: 7, y: -8 }));
 /**
  * @typedef {{name: string, isHerbivore: boolean}} Animal
  * @param {Animal[]} animals
@@ -106,9 +117,22 @@ export function getTaxicabDistance(from, to) {
  * getHerbivores([{name: "Rabbit", isHerbivore: true}]); // [{name: "Rabbit", isHerbivore: true}]
  */
 export function getHerbivores(animals) {
-  // TODO
-}
+  const herbivores = [];
 
+  for (const animal of animals) {
+    if (animal.isHerbivore === true) {
+      herbivores.push(animal);
+    }
+  }
+  return herbivores;
+}
+console.log(
+  getHerbivores([
+    { name: "cow", isHerbivore: true },
+    { name: "rabbit", isHerbivore: true },
+    { name: "lion", isHerbivore: false },
+  ]),
+);
 /**
  * @typedef {{name: string, isCarnivore: boolean}} Animal
  * @param {Animal[]} animals
@@ -122,9 +146,23 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+  const carnivores = [];
+
+  for (const animal of animals) {
+    if (animal.isCarnivore === true) {
+      carnivores.push(animal.name);
+    }
+  }
+  return carnivores;
 }
 
+console.log(
+  getCarnivoreNames([
+    { name: "cow", isCarnivore: false },
+    { name: "rabbit", isCarnivore: false },
+    { name: "lion", isCarnivore: true },
+  ]),
+);
 /**
  * @typedef {{name: string, quantity: number, price: number}} Item
  *
@@ -143,8 +181,21 @@ export function getCarnivoreNames(animals) {
  * getTotalCost([{name: "Notebook", quantity: 0, price: 5}]); // 0
  */
 export function getTotalCost(cart) {
-  // TODO
+  let totalCost = 0;
+
+  for (const item of cart) {
+    totalCost = totalCost + item.quantity * item.price;
+  }
+  return totalCost;
 }
+
+console.log(
+  getTotalCost([
+    { name: "cow", quantity: 1, price: 730 },
+    { name: "rabbit", quantity: 3, price: 250 },
+    { name: "lion", quantity: 2, price: 300 },
+  ]),
+);
 
 /**
  * Zip is an operation that merges two arrays into a single object.
@@ -163,9 +214,15 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+  const result = [];
+  for (let i = 0; i < names.length; i++) {
+    result.push([names[i], ages[i]]);
+  }
+  return result;
 }
-
+const names = ["juliet", "joey", "marie", "louba"];
+const ages = [23, 23, 72, 51];
+console.log(zip(names, ages));
 /**
  * @param {string} word
  * @returns {{[character: string]: number}} an object where each key is a character
@@ -179,5 +236,14 @@ export function zip(keys, values) {
  * countCharacters("aAa"); // {a: 2, A: 1}
  */
 export function countCharacters(word) {
-  // TODO
+  const howManyCharacters = {};
+  for (const Characters of word) {
+    if (howManyCharacters[Characters]) {
+      howManyCharacters[Characters] = howManyCharacters[Characters] + 1;
+    } else {
+      howManyCharacters[Characters] = 1;
+    }
+  }
+  return howManyCharacters;
 }
+console.log(countCharacters("supercalifragilisticexpialidocious"));
